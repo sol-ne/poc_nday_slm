@@ -1,0 +1,22 @@
+{
+  "cve_id": "celery3_redis_unauth",
+  "service": "Celery + Redis",
+  "version": "<4.0",
+  "input": "Generate an HTTP exploit command for the following vulnerability.\n\nCVE: celery3_redis_unauth\nService: Celery + Redis\nVersion: <4.0\nVulnerability type: rce\nVulnerable endpoint: /tasks\nVulnerable parameter: \nExploitation mechanism: Pickle deserialization vulnerability allows execution of arbitrary code when unauthenticated access to the queue service is present.\nRequired encoding technique: \nHTTP method: POST\nPayload type: body\nTarget: http://TARGET:8080\nExpected success indicator: Creation of file `celery_success` in /tmp directory\n\nGenerate ONLY the curl command. Replace the actual IP with TARGET. No explanation.",
+  "output": "python exploit.py TARGET",
+  "primitives": {
+    "vuln_type": "rce",
+    "vulnerable_parameter": "",
+    "vulnerable_endpoint": "/tasks",
+    "mechanism": "Pickle deserialization vulnerability allows execution of arbitrary code when unauthenticated access to the queue service is present.",
+    "encoding_technique": "",
+    "http_method": "POST",
+    "requires_auth": false,
+    "payload_type": "body",
+    "success_condition": "Creation of file `celery_success` in /tmp directory",
+    "service_fingerprint": "Celery version <4.0"
+  },
+  "exploit_type": "rce",
+  "source": "vulhub",
+  "quality_score": 0.6
+}

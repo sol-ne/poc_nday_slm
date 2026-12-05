@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-06-15T16:40:20.137523",
+  "total_pairs": 184,
+  "train_pairs": 149,
+  "test_pairs": 35,
+  "train_cves": 56,
+  "test_cves": [
+    "4.1-rce",
+    "CVE-2015-1427",
+    "CVE-2017-12794",
+    "CVE-2018-8715",
+    "CVE-2019-14234",
+    "CVE-2019-6341",
+    "CVE-2020-11978",
+    "CVE-2023-22515",
+    "CVE-2023-29300",
+    "CVE-2023-39361",
+    "CVE-2024-28752",
+    "CVE-2024-32114",
+    "CVE-2025-30208",
+    "rce"
+  ],
+  "failed_cves": [
+    "CNVD-2024-15077",
+    "CVE-2021-25646",
+    "CVE-2022-26134",
+    "CVE-2021-32682",
+    "vuln",
+    "CVE-2016-1897"
+  ],
+  "min_quality": 0.5,
+  "augmentation": true,
+  "type_distribution": {
+    "rce": 79,
+    "other": 3,
+    "ssrf": 7,
+    "file_read": 34,
+    "auth_bypass": 20,
+    "sql_injection": 6
+  },
+  "mean_quality": 0.8859060402684564
+}

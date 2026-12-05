@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Sorties générées (créées au runtime par config.py)
+logs/
+cache/
+rag_db/
+
+# Enregistrements de démo
+*.cast
+
+# OS
+.DS_Store
+Thumbs.db

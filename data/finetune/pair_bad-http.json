@@ -1,0 +1,22 @@
+{
+  "cve_id": "bad-http",
+  "service": "Apache httpd",
+  "version": "",
+  "input": "Generate an HTTP exploit command for the following vulnerability.\n\nCVE: bad-http\nService: Apache httpd\nVersion: \nVulnerability type: path_traversal\nVulnerable endpoint: /\nVulnerable parameter: HTTP HOST\nExploitation mechanism: The vulnerability allows insertion of malicious characters in the HTTP HOST header, potentially leading to path traversal.\nRequired encoding technique: \nHTTP method: GET\nPayload type: header\nTarget: http://TARGET:8080\nExpected success indicator: Dependent on the specific traversal attempt; may result in access to files outside the intended directory structure.\n\nGenerate ONLY the curl command. Replace the actual IP with TARGET. No explanation.",
+  "output": "curl -H 'Host: evil.com' http://TARGET",
+  "primitives": {
+    "vuln_type": "path_traversal",
+    "vulnerable_parameter": "HTTP HOST",
+    "vulnerable_endpoint": "/",
+    "mechanism": "The vulnerability allows insertion of malicious characters in the HTTP HOST header, potentially leading to path traversal.",
+    "encoding_technique": "",
+    "http_method": "GET",
+    "requires_auth": false,
+    "payload_type": "header",
+    "success_condition": "Dependent on the specific traversal attempt; may result in access to files outside the intended directory structure.",
+    "service_fingerprint": "Server header indicating Apache httpd"
+  },
+  "exploit_type": "other",
+  "source": "vulhub",
+  "quality_score": 0.7
+}

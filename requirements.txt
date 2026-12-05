@@ -1,0 +1,14 @@
+# --- Dépendances Python ---
+pydantic>=2            # schémas de sortie structurée
+requests>=2.28         # appels HTTP (cibles, serveur d'inférence)
+openai>=1.0            # client compatible OpenAI (pointé sur Ollama)
+
+# --- Framework d'orchestration agent (plomberie d'appel au modèle) ---
+# Le pipeline s'appuie sur CAI (aliasrobotics/cai) uniquement pour l'appel
+# agent/modèle. À installer séparément :
+#   git clone https://github.com/aliasrobotics/cai && pip install -e ./cai
+# (ou la version utilisée dans le mémoire)
+
+# --- Hors pip ---
+# Ollama (serveur de modèle local)      : https://ollama.com
+#   puis : ollama pull qwen2.5:7b  (modèle par défaut du pipeline)
